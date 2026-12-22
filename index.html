@@ -951,9 +951,12 @@
       });
     });
 
-    $('lang-toggle-btn').addEventListener('click', () => {
-      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
-    });
+    const langBtn = $('lang-toggle-btn');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'ar' : 'en');
+      });
+    }
 
     $('booking-start').addEventListener('change', updateEndTimeOptions);
     $('booking-end').addEventListener('change', updateSummary);
@@ -1018,29 +1021,40 @@
       bookings.unshift(booking);
       saveBookings();
       $('booking-form').reset();
-      $('booking-date').valueAsDate = new Date();
+      try { $('booking-date').valueAsDate = new Date(); } catch (_) {}
       updateEndTimeOptions();
       updateSummary();
       openTicketModal(booking);
       showToast(t('toastSubmitted'));
     });
 
-    // Init
-    const urlParams = new URLSearchParams(window.location.search);
-    const isAdminMode = urlParams.get('mode') === 'admin';
-    if (isAdminMode) {
-      const adminBtn = $('admin-tab-btn');
-      if (adminBtn) {
-        adminBtn.classList.remove('hidden');
-        adminBtn.classList.add('flex');
+    // Safe Init
+    function initApp() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isAdminMode = urlParams.get('mode') === 'admin';
+      if (isAdminMode) {
+        const adminBtn = $('admin-tab-btn');
+        if (adminBtn) {
+          adminBtn.classList.remove('hidden');
+          adminBtn.classList.add('flex');
+        }
       }
+
+      try {
+        $('booking-date').valueAsDate = new Date();
+      } catch (_) {}
+
+      applyLanguage(currentLang);
+      switchTab(isAdminMode ? 'admin' : 'book');
+      updateBadge();
+      safeIcons();
     }
 
-    $('booking-date').valueAsDate = new Date();
-    applyLanguage(currentLang);
-    switchTab(isAdminMode ? 'admin' : 'book');
-    updateBadge();
-    safeIcons();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
