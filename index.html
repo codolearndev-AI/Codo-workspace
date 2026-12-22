@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study &amp; Session Booking | CODO WORKSPACE</title>
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -94,16 +99,20 @@
       <nav class="flex items-center bg-wsBg p-1 rounded-xl border border-wsBrown/10 text-xs sm:text-sm font-bold">
         <button data-tab="book" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
           <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-          <span>احجز مكانك</span>
+          <span data-i18n="navBook">Book a Spot</span>
         </button>
         <button data-tab="my-bookings" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
           <i data-lucide="ticket" class="w-4 h-4"></i>
-          <span>حجوزاتي</span>
+          <span data-i18n="navMyBookings">My Bookings</span>
           <span id="my-bookings-badge" class="hidden bg-wsCaramel text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
         </button>
         <button id="admin-tab-btn" data-tab="admin" class="tab-btn hidden px-3 sm:px-4 py-1.5 rounded-lg transition-all items-center gap-1.5">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">الإدارة</span>
+          <span class="hidden sm:inline" data-i18n="navAdmin">Admin</span>
+        </button>
+        <button id="lang-toggle-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-wsCaramel hover:bg-wsBrown/5 transition flex items-center gap-1 border-s border-wsBrown/10 ms-1">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span id="lang-toggle-label">عربي</span>
         </button>
       </nav>
     </div>
@@ -119,37 +128,37 @@
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-extrabold mb-3">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-wsCaramel"></i>
-            مواعيد الحجز من 10 صباحاً حتى 6 مساءً
+            <span data-i18n="heroBadge">Booking hours: 10 AM to 6 PM</span>
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black mb-1.5">احجز كرسي مذاكرة أو غرفة سيشن</h2>
-          <p class="text-sm text-wsBg/80 max-w-xl">
-            بيئة هادئة، إنترنت فائق السرعة، كهرباء عند كل مقعد، ومشروبات Codo Café طوال وقت مذاكرتك.
+          <h2 class="text-2xl sm:text-3xl font-black mb-1.5" data-i18n="heroTitle">Book a Study Desk or Session Room</h2>
+          <p class="text-sm text-wsBg/80 max-w-xl" data-i18n="heroSub">
+            Quiet atmosphere, high-speed Wi-Fi, power outlets at every seat, and Codo Café drinks while you study.
           </p>
         </div>
         <div class="flex items-center gap-3 text-center">
           <div class="px-4 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm">
             <span class="block text-xl font-black text-wsCaramel">20</span>
-            <span class="text-[11px] font-semibold">ج.م / ساعة (فردي)</span>
+            <span class="text-[11px] font-semibold" data-i18n="priceSingleLabel">EGP / hr (Solo)</span>
           </div>
           <div class="px-4 py-2.5 rounded-2xl bg-white/10 backdrop-blur-sm">
             <span class="block text-xl font-black text-wsCaramel">100 - 170</span>
-            <span class="text-[11px] font-semibold">ج.م / ساعة (جماعي)</span>
+            <span class="text-[11px] font-semibold" data-i18n="priceGroupLabel">EGP / hr (Group)</span>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Right Column: Spaces Selection -->
+        <!-- Spaces Selection -->
         <div class="lg:col-span-7 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h3 class="text-lg font-black text-wsBrown flex items-center gap-2">
               <i data-lucide="armchair" class="w-5 h-5 text-wsCaramel"></i>
-              <span>1. اختار نوع المكان</span>
+              <span data-i18n="step1Title">1. Choose your space type</span>
             </h3>
             <div class="inline-flex bg-white p-1 rounded-xl border border-wsBrown/10 text-xs font-bold">
-              <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-wsBrown text-wsBg transition">الكل</button>
-              <button data-filter="desk" class="filter-btn px-3 py-1.5 rounded-lg text-wsBrown/70 hover:bg-wsBg transition">فردي</button>
-              <button data-filter="room" class="filter-btn px-3 py-1.5 rounded-lg text-wsBrown/70 hover:bg-wsBg transition">غرف وجماعي</button>
+              <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-wsBrown text-wsBg transition" data-i18n="filterAll">All</button>
+              <button data-filter="desk" class="filter-btn px-3 py-1.5 rounded-lg text-wsBrown/70 hover:bg-wsBg transition" data-i18n="filterDesk">Solo</button>
+              <button data-filter="room" class="filter-btn px-3 py-1.5 rounded-lg text-wsBrown/70 hover:bg-wsBg transition" data-i18n="filterRoom">Rooms &amp; Group</button>
             </div>
           </div>
 
@@ -158,39 +167,39 @@
           </div>
         </div>
 
-        <!-- Left Column: Booking Form -->
+        <!-- Booking Form -->
         <div class="lg:col-span-5">
           <div class="glass-card rounded-3xl p-5 sm:p-6 shadow-xl shadow-wsBrown/5 sticky top-24">
             <h3 class="text-lg font-black text-wsBrown mb-4 flex items-center gap-2">
               <i data-lucide="clipboard-list" class="w-5 h-5 text-wsCaramel"></i>
-              <span>2. تفاصيل الحجز</span>
+              <span data-i18n="step2Title">2. Booking Details</span>
             </h3>
 
             <!-- Selected Space Preview -->
             <div id="selected-space-banner" class="mb-4 p-3.5 rounded-2xl bg-wsBg border border-wsBrown/10 flex items-center justify-between">
               <div>
-                <p class="text-[11px] font-bold text-wsBrown/60">المكان المختار</p>
-                <p id="selected-space-name" class="font-extrabold text-wsBrown text-sm">لم يتم الاختيار بعد</p>
+                <p class="text-[11px] font-bold text-wsBrown/60" data-i18n="selectedSpaceLabel">Selected Space</p>
+                <p id="selected-space-name" class="font-extrabold text-wsBrown text-sm">Not selected yet</p>
               </div>
-              <span id="selected-space-price" class="px-3 py-1 rounded-xl bg-white border border-wsBrown/10 text-xs font-black text-wsCaramel">0 ج/س</span>
+              <span id="selected-space-price" class="px-3 py-1 rounded-xl bg-white border border-wsBrown/10 text-xs font-black text-wsCaramel">0 EGP/hr</span>
             </div>
 
             <form id="booking-form" class="space-y-3.5">
               <div>
-                <label class="block text-xs font-bold text-wsBrown mb-1">اسم الطالب / المحاضر <span class="text-red-500">*</span></label>
-                <input id="student-name" type="text" required placeholder="مثال: أحمد محمد" class="w-full px-3.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-wsCaramel" />
+                <label class="block text-xs font-bold text-wsBrown mb-1"><span data-i18n="nameLabel">Student / Instructor Name</span> <span class="text-red-500">*</span></label>
+                <input id="student-name" type="text" required placeholder="e.g., Ahmed Mohamed" class="w-full px-3.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-wsCaramel" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-wsBrown mb-1">رقم الموبايل (واتساب) <span class="text-red-500">*</span></label>
+                  <label class="block text-xs font-bold text-wsBrown mb-1"><span data-i18n="phoneLabel">Phone (WhatsApp)</span> <span class="text-red-500">*</span></label>
                   <input
                     id="student-phone"
                     type="tel"
                     inputmode="numeric"
                     maxlength="11"
                     pattern="^01[0-9]{9}$"
-                    title="يجب أن يتكون رقم الموبايل من 11 رقم ويبدأ بـ 01"
+                    title="Phone number must be 11 digits starting with 01"
                     required
                     placeholder="01xxxxxxxxx"
                     class="w-full px-3.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-wsCaramel"
@@ -200,69 +209,58 @@
 
                 <!-- Dynamic: Group People Count (2 to 8) -->
                 <div id="group-count-wrap" class="hidden">
-                  <label class="block text-xs font-bold text-wsBrown mb-1">عدد الأشخاص (2 - 8) <span class="text-red-500">*</span></label>
+                  <label class="block text-xs font-bold text-wsBrown mb-1"><span data-i18n="groupCountLabel">People (2 - 8)</span> <span class="text-red-500">*</span></label>
                   <select id="group-count" class="w-full px-3 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-wsCaramel">
-                    <option value="2">2 أفراد (100 ج/س)</option>
-                    <option value="3">3 أفراد (100 ج/س)</option>
-                    <option value="4">4 أفراد (100 ج/س)</option>
-                    <option value="5">5 أفراد (100 ج/س)</option>
-                    <option value="6">6 أفراد (100 ج/س)</option>
-                    <option value="7">7 أفراد (170 ج/س)</option>
-                    <option value="8">8 أفراد (170 ج/س)</option>
+                    <option value="2">2 (100/hr)</option>
+                    <option value="3">3 (100/hr)</option>
+                    <option value="4">4 (100/hr)</option>
+                    <option value="5">5 (100/hr)</option>
+                    <option value="6">6 (100/hr)</option>
+                    <option value="7">7 (170/hr)</option>
+                    <option value="8">8 (170/hr)</option>
                   </select>
                 </div>
 
                 <!-- Dynamic: Private Room Purpose (Study vs Session) -->
                 <div id="private-purpose-wrap" class="hidden">
-                  <label class="block text-xs font-bold text-wsBrown mb-1">نوع الاستخدام <span class="text-red-500">*</span></label>
+                  <label class="block text-xs font-bold text-wsBrown mb-1"><span data-i18n="purposeLabel">Usage Type</span> <span class="text-red-500">*</span></label>
                   <select id="private-purpose" class="w-full px-3 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-wsCaramel">
-                    <option value="مذاكرة">مذاكرة</option>
-                    <option value="سيشن">سيشن</option>
+                    <option value="Study">Study</option>
+                    <option value="Session">Session</option>
                   </select>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-wsBrown mb-1">التاريخ <span class="text-red-500">*</span></label>
+                  <label class="block text-xs font-bold text-wsBrown mb-1"><span data-i18n="dateLabel">Date</span> <span class="text-red-500">*</span></label>
                   <input id="booking-date" type="date" required class="w-full px-2.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-wsCaramel" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-wsBrown mb-1">البداية (10 ص - 5 م) <span class="text-red-500">*</span></label>
-                  <select id="booking-start" required class="w-full px-2.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-wsCaramel">
-                    <option value="10">10:00 ص</option>
-                    <option value="11">11:00 ص</option>
-                    <option value="12">12:00 م</option>
-                    <option value="13">1:00 م</option>
-                    <option value="14">2:00 م</option>
-                    <option value="15">3:00 م</option>
-                    <option value="16">4:00 م</option>
-                    <option value="17">5:00 م</option>
-                  </select>
+                  <label class="block text-xs font-bold text-wsBrown mb-1"><span data-i18n="startLabel">Start (10 AM - 5 PM)</span> <span class="text-red-500">*</span></label>
+                  <select id="booking-start" required class="w-full px-2.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-wsCaramel"></select>
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-wsBrown mb-1">النهاية (11 ص - 6 م) <span class="text-red-500">*</span></label>
-                  <select id="booking-end" required class="w-full px-2.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-wsCaramel">
-                    <!-- Populated dynamically based on start time -->
-                  </select>
+                  <label class="block text-xs font-bold text-wsBrown mb-1"><span data-i18n="endLabel">End (11 AM - 6 PM)</span> <span class="text-red-500">*</span></label>
+                  <select id="booking-end" required class="w-full px-2.5 py-2.5 rounded-xl bg-wsBg border border-wsBrown/15 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-wsCaramel"></select>
                 </div>
               </div>
 
               <!-- Total Price Box -->
               <div class="p-3.5 rounded-2xl bg-wsGreen/10 border border-wsGreen/20 flex items-center justify-between">
-                <span class="text-xs font-bold text-wsBrown">الإجمالي المتوقع (<span id="duration-label">1 ساعة</span>)</span>
-                <span id="total-price" class="text-xl font-black text-wsGreen">0 ج.م</span>
+                <span class="text-xs font-bold text-wsBrown"><span data-i18n="totalPrefix">Estimated Total</span> (<span id="duration-label">1 hr</span>)</span>
+                <span id="total-price" class="text-xl font-black text-wsGreen">0 EGP</span>
               </div>
 
               <!-- WhatsApp Confirmation Notice -->
               <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-800 flex items-start gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600"></i>
-                <span>الحجز لا يُعتبر نهائياً إلا بعد وصول رسالة <strong>تأكيد على الواتساب</strong> (في حال عدم توفر أماكن سنرسل لك لاختيار موعد آخر).</span>
+                <span data-i18n="waNotice">Your booking is only confirmed once you receive a <strong>WhatsApp confirmation</strong> (if full, we will message you to pick another time).</span>
               </div>
 
               <button type="submit" class="w-full py-3.5 rounded-2xl bg-wsBrown hover:bg-wsDark text-wsBg font-extrabold text-sm shadow-lg shadow-wsBrown/20 active:scale-[0.98] transition flex items-center justify-center gap-2">
                 <i data-lucide="send" class="w-4 h-4"></i>
-                <span>إرسال طلب الحجز</span>
+                <span data-i18n="submitBtn">Submit Booking Request</span>
               </button>
             </form>
           </div>
@@ -274,12 +272,12 @@
     <section id="view-my-bookings" class="hidden max-w-3xl mx-auto space-y-5">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-2xl font-black text-wsBrown">حجوزاتي</h2>
-          <p class="text-sm text-wsBrown/65">تذاكر الحجز الخاصة بك المحفوظة على هذا الجهاز</p>
+          <h2 class="text-2xl font-black text-wsBrown" data-i18n="myBookingsTitle">My Bookings</h2>
+          <p class="text-sm text-wsBrown/65" data-i18n="myBookingsSub">Your booking tickets saved on this device</p>
         </div>
         <button id="go-book-btn" class="px-4 py-2 rounded-xl bg-wsBrown text-wsBg text-xs font-bold hover:bg-wsDark transition flex items-center gap-1.5">
           <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>حجز جديد</span>
+          <span data-i18n="newBookingBtn">New Booking</span>
         </button>
       </div>
       <div id="my-bookings-list" class="space-y-4">
@@ -292,7 +290,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold text-wsBrown/60">إجمالي الحجوزات</p>
+            <p class="text-xs font-bold text-wsBrown/60" data-i18n="statTotal">Total Bookings</p>
             <p id="stat-total-bookings" class="text-3xl font-black text-wsBrown mt-1">0</p>
           </div>
           <div class="w-12 h-12 rounded-2xl bg-wsBrown/5 text-wsBrown flex items-center justify-center">
@@ -301,7 +299,7 @@
         </div>
         <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold text-wsBrown/60">إجمالي الساعات المحجوزة</p>
+            <p class="text-xs font-bold text-wsBrown/60" data-i18n="statHours">Total Hours Booked</p>
             <p id="stat-total-hours" class="text-3xl font-black text-wsCaramel mt-1">0</p>
           </div>
           <div class="w-12 h-12 rounded-2xl bg-wsCaramel/10 text-wsCaramel flex items-center justify-center">
@@ -310,8 +308,8 @@
         </div>
         <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold text-wsBrown/60">الإيراد المتوقع</p>
-            <p id="stat-total-revenue" class="text-3xl font-black text-wsGreen mt-1">0 <span class="text-sm">ج.م</span></p>
+            <p class="text-xs font-bold text-wsBrown/60" data-i18n="statRevenue">Expected Revenue</p>
+            <p id="stat-total-revenue" class="text-3xl font-black text-wsGreen mt-1">0 <span class="text-sm">EGP</span></p>
           </div>
           <div class="w-12 h-12 rounded-2xl bg-wsGreen/10 text-wsGreen flex items-center justify-center">
             <i data-lucide="wallet" class="w-6 h-6"></i>
@@ -322,21 +320,21 @@
       <div class="glass-card rounded-3xl overflow-hidden">
         <div class="p-5 border-b border-wsBrown/10 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="font-black text-wsBrown text-lg">سجل جميع الحجوزات</h3>
-            <p class="text-xs text-wsBrown/60">يمكنك تأكيد الحضور أو إلغاء أي حجز</p>
+            <h3 class="font-black text-wsBrown text-lg" data-i18n="adminTableTitle">All Bookings Log</h3>
+            <p class="text-xs text-wsBrown/60" data-i18n="adminTableSub">Check in students or delete bookings</p>
           </div>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-right text-sm">
+          <table class="w-full text-start text-sm">
             <thead class="bg-wsBg/80 text-wsBrown/70 text-xs font-extrabold">
               <tr>
-                <th class="px-4 py-3">الكود</th>
-                <th class="px-4 py-3">الطالب</th>
-                <th class="px-4 py-3">المكان</th>
-                <th class="px-4 py-3">الموعد</th>
-                <th class="px-4 py-3 text-center">الإجمالي</th>
-                <th class="px-4 py-3 text-center">الحالة</th>
-                <th class="px-4 py-3 text-center">إجراء</th>
+                <th class="px-4 py-3" data-i18n="thCode">Code</th>
+                <th class="px-4 py-3" data-i18n="thStudent">Student</th>
+                <th class="px-4 py-3" data-i18n="thSpace">Space</th>
+                <th class="px-4 py-3" data-i18n="thTime">Date &amp; Time</th>
+                <th class="px-4 py-3 text-center" data-i18n="thTotal">Total</th>
+                <th class="px-4 py-3 text-center" data-i18n="thStatus">Status</th>
+                <th class="px-4 py-3 text-center" data-i18n="thAction">Action</th>
               </tr>
             </thead>
             <tbody id="admin-bookings-tbody" class="divide-y divide-wsBrown/10"></tbody>
@@ -354,7 +352,7 @@
         <div class="w-12 h-12 rounded-full bg-amber-500 text-white flex items-center justify-center mx-auto mb-2">
           <i data-lucide="clock" class="w-6 h-6"></i>
         </div>
-        <h3 class="font-black text-lg">تم إرسال طلب الحجز!</h3>
+        <h3 class="font-black text-lg" data-i18n="ticketTitle">Booking Request Sent!</h3>
         <p id="ticket-code" class="text-xs font-mono text-wsCaramel mt-1 tracking-widest"></p>
       </div>
       <div class="p-5 space-y-3 text-sm">
@@ -362,67 +360,302 @@
           <div id="ticket-qr"></div>
         </div>
         <div class="space-y-1.5 text-xs font-semibold text-wsBrown/80 bg-wsBg/50 p-3.5 rounded-2xl">
-          <div class="flex justify-between"><span>الطالب:</span><strong id="ticket-name" class="text-wsBrown"></strong></div>
-          <div class="flex justify-between"><span>المكان:</span><strong id="ticket-space" class="text-wsBrown"></strong></div>
-          <div class="flex justify-between"><span>التاريخ والوقت:</span><strong id="ticket-datetime" class="text-wsBrown"></strong></div>
-          <div class="flex justify-between"><span>الإجمالي:</span><strong id="ticket-total" class="text-wsGreen"></strong></div>
+          <div class="flex justify-between"><span data-i18n="ticketStudent">Student:</span><strong id="ticket-name" class="text-wsBrown"></strong></div>
+          <div class="flex justify-between"><span data-i18n="ticketSpace">Space:</span><strong id="ticket-space" class="text-wsBrown"></strong></div>
+          <div class="flex justify-between"><span data-i18n="ticketDateTime">Date &amp; Time:</span><strong id="ticket-datetime" class="text-wsBrown"></strong></div>
+          <div class="flex justify-between"><span data-i18n="ticketTotal">Total:</span><strong id="ticket-total" class="text-wsGreen"></strong></div>
         </div>
-        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 text-center leading-relaxed">
-          يرجى انتظار <strong>تأكيد الحجز على الواتساب</strong>.<br />
-          في حالة عدم توفر أماكن، سيتم التواصل معك لتغيير المعاد.
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800 text-center leading-relaxed" data-i18n="ticketWaitWa">
+          Please wait for <strong>WhatsApp confirmation</strong>.<br />
+          If no spots are available, we will contact you to reschedule.
         </div>
-        <button id="close-ticket-modal" class="w-full py-3 rounded-xl bg-wsBrown text-wsBg font-bold text-sm hover:bg-wsDark transition">حسناً</button>
+        <button id="close-ticket-modal" class="w-full py-3 rounded-xl bg-wsBrown text-wsBg font-bold text-sm hover:bg-wsDark transition" data-i18n="okBtn">OK</button>
       </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="py-5 text-center text-xs font-semibold text-wsBrown/50 border-t border-wsBrown/5">
-    CODO WORKSPACE • نظام حجز كراسي وغرف المذاكرة للطلاب
+  <footer class="py-5 text-center text-xs font-semibold text-wsBrown/50 border-t border-wsBrown/5" data-i18n="footerText">
+    CODO WORKSPACE • Study &amp; Session Room Booking System
   </footer>
 
   <script>
+    const I18N = {
+      en: {
+        docTitle: 'Study & Session Booking | CODO WORKSPACE',
+        toggleLabel: 'عربي',
+        navBook: 'Book a Spot',
+        navMyBookings: 'My Bookings',
+        navAdmin: 'Admin',
+        heroBadge: 'Booking hours: 10 AM to 6 PM',
+        heroTitle: 'Book a Study Desk or Session Room',
+        heroSub: 'Quiet atmosphere, high-speed Wi-Fi, power outlets at every seat, and Codo Café drinks while you study.',
+        priceSingleLabel: 'EGP / hr (Solo)',
+        priceGroupLabel: 'EGP / hr (Group)',
+        step1Title: '1. Choose your space type',
+        filterAll: 'All',
+        filterDesk: 'Solo',
+        filterRoom: 'Rooms & Group',
+        step2Title: '2. Booking Details',
+        selectedSpaceLabel: 'Selected Space',
+        nameLabel: 'Student / Instructor Name',
+        namePlaceholder: 'e.g., Ahmed Mohamed',
+        phoneLabel: 'Phone (WhatsApp)',
+        groupCountLabel: 'People (2 - 8)',
+        purposeLabel: 'Usage Type',
+        purposeStudy: 'Study',
+        purposeSession: 'Session',
+        dateLabel: 'Date',
+        startLabel: 'Start (10 AM - 5 PM)',
+        endLabel: 'End (11 AM - 6 PM)',
+        totalPrefix: 'Estimated Total',
+        waNotice: 'Your booking is only confirmed once you receive a <strong>WhatsApp confirmation</strong> (if full, we will message you to pick another time).',
+        submitBtn: 'Submit Booking Request',
+        myBookingsTitle: 'My Bookings',
+        myBookingsSub: 'Your booking tickets saved on this device',
+        newBookingBtn: 'New Booking',
+        statTotal: 'Total Bookings',
+        statHours: 'Total Hours Booked',
+        statRevenue: 'Expected Revenue',
+        adminTableTitle: 'All Bookings Log',
+        adminTableSub: 'Check in students or delete bookings',
+        thCode: 'Code',
+        thStudent: 'Student',
+        thSpace: 'Space',
+        thTime: 'Date & Time',
+        thTotal: 'Total',
+        thStatus: 'Status',
+        thAction: 'Action',
+        ticketTitle: 'Booking Request Sent!',
+        ticketStudent: 'Student:',
+        ticketSpace: 'Space:',
+        ticketDateTime: 'Date & Time:',
+        ticketTotal: 'Total:',
+        ticketWaitWa: 'Please wait for <strong>WhatsApp confirmation</strong>.<br />If no spots are available, we will contact you to reschedule.',
+        okBtn: 'OK',
+        footerText: 'CODO WORKSPACE • Study & Session Room Booking System',
+        currency: 'EGP',
+        perHr: 'EGP/hr',
+        hrShort: 'hr',
+        hrsShort: 'hrs',
+        selectedBadge: '✓ Selected',
+        selectBadge: 'Click to select',
+        typeDesk: 'Solo Desk',
+        typeRoom: 'Room / Group',
+        noBookings: 'No bookings yet',
+        ticketBtn: 'Ticket',
+        cancelBtn: 'Cancel',
+        checkinBtn: 'Check-in',
+        statusPending: 'Pending (WhatsApp)',
+        statusCancelled: 'Cancelled',
+        statusCheckedIn: 'Checked In',
+        toastSelectSpace: 'Please choose a space first',
+        toastBadPhone: 'Phone number must be 11 digits starting with 01',
+        toastBadStart: 'Start time must be between 10 AM and 5 PM',
+        toastBadEnd: 'End time must be between 11 AM and 6 PM and after start time',
+        toastSubmitted: 'Request sent! Please wait for WhatsApp confirmation',
+        toastCancelled: 'Booking cancelled',
+        toastCheckedIn: 'Student checked in!',
+        toastDeleted: 'Booking deleted'
+      },
+      ar: {
+        docTitle: 'حجز كراسي وغرف المذاكرة | CODO WORKSPACE',
+        toggleLabel: 'EN',
+        navBook: 'احجز مكانك',
+        navMyBookings: 'حجوزاتي',
+        navAdmin: 'الإدارة',
+        heroBadge: 'مواعيد الحجز من 10 صباحاً حتى 6 مساءً',
+        heroTitle: 'احجز كرسي مذاكرة أو غرفة سيشن',
+        heroSub: 'بيئة هادئة، إنترنت فائق السرعة، كهرباء عند كل مقعد، ومشروبات Codo Café طوال وقت مذاكرتك.',
+        priceSingleLabel: 'ج.م / ساعة (فردي)',
+        priceGroupLabel: 'ج.م / ساعة (جماعي)',
+        step1Title: '1. اختار نوع المكان',
+        filterAll: 'الكل',
+        filterDesk: 'فردي',
+        filterRoom: 'غرف وجماعي',
+        step2Title: '2. تفاصيل الحجز',
+        selectedSpaceLabel: 'المكان المختار',
+        nameLabel: 'اسم الطالب / المحاضر',
+        namePlaceholder: 'مثال: أحمد محمد',
+        phoneLabel: 'رقم الموبايل (واتساب)',
+        groupCountLabel: 'عدد الأشخاص (2 - 8)',
+        purposeLabel: 'نوع الاستخدام',
+        purposeStudy: 'مذاكرة',
+        purposeSession: 'سيشن',
+        dateLabel: 'التاريخ',
+        startLabel: 'البداية (10 ص - 5 م)',
+        endLabel: 'النهاية (11 ص - 6 م)',
+        totalPrefix: 'الإجمالي المتوقع',
+        waNotice: 'الحجز لا يُعتبر نهائياً إلا بعد وصول رسالة <strong>تأكيد على الواتساب</strong> (في حال عدم توفر أماكن سنرسل لك لاختيار موعد آخر).',
+        submitBtn: 'إرسال طلب الحجز',
+        myBookingsTitle: 'حجوزاتي',
+        myBookingsSub: 'تذاكر الحجز الخاصة بك المحفوظة على هذا الجهاز',
+        newBookingBtn: 'حجز جديد',
+        statTotal: 'إجمالي الحجوزات',
+        statHours: 'إجمالي الساعات المحجوزة',
+        statRevenue: 'الإيراد المتوقع',
+        adminTableTitle: 'سجل جميع الحجوزات',
+        adminTableSub: 'يمكنك تأكيد الحضور أو إلغاء أي حجز',
+        thCode: 'الكود',
+        thStudent: 'الطالب',
+        thSpace: 'المكان',
+        thTime: 'الموعد',
+        thTotal: 'الإجمالي',
+        thStatus: 'الحالة',
+        thAction: 'إجراء',
+        ticketTitle: 'تم إرسال طلب الحجز!',
+        ticketStudent: 'الطالب:',
+        ticketSpace: 'المكان:',
+        ticketDateTime: 'التاريخ والوقت:',
+        ticketTotal: 'الإجمالي:',
+        ticketWaitWa: 'يرجى انتظار <strong>تأكيد الحجز على الواتساب</strong>.<br />في حالة عدم توفر أماكن، سيتم التواصل معك لتغيير المعاد.',
+        okBtn: 'حسناً',
+        footerText: 'CODO WORKSPACE • نظام حجز كراسي وغرف المذاكرة للطلاب',
+        currency: 'ج.م',
+        perHr: 'ج/س',
+        hrShort: 'ساعة',
+        hrsShort: 'ساعات',
+        selectedBadge: '✓ مختار',
+        selectBadge: 'اضغط للاختيار',
+        typeDesk: 'كرسي فردي',
+        typeRoom: 'غرفة / جماعي',
+        noBookings: 'لا توجد حجوزات حتى الآن',
+        ticketBtn: 'التذكرة',
+        cancelBtn: 'إلغاء',
+        checkinBtn: 'حضور',
+        statusPending: 'في انتظار التأكيد (واتساب)',
+        statusCancelled: 'ملغي',
+        statusCheckedIn: 'تم الحضور',
+        toastSelectSpace: 'اختار المكان أولاً',
+        toastBadPhone: 'رقم الموبايل يجب أن يكون 11 رقم ويبدأ بـ 01',
+        toastBadStart: 'وقت البداية يجب أن يكون بين 10 ص و 5 م',
+        toastBadEnd: 'وقت النهاية يجب أن يكون بين 11 ص و 6 م وبعد وقت البداية',
+        toastSubmitted: 'تم إرسال طلب الحجز! انتظر التأكيد على الواتساب',
+        toastCancelled: 'تم إلغاء الحجز',
+        toastCheckedIn: 'تم تسجيل حضور الطالب!',
+        toastDeleted: 'تم حذف الحجز'
+      }
+    };
+
     const SPACES = [
       {
         id: 'desk-single',
         type: 'desk',
-        name: 'كرسي مذاكرة فردي',
-        priceLabel: '20 ج.م/ساعة',
-        capacity: 'فرد واحد',
-        features: ['قريب من الكافيه', 'فيشة كهرباء', 'Wi-Fi سريع'],
+        name: { en: 'Solo Study Desk', ar: 'كرسي مذاكرة فردي' },
+        priceLabel: { en: '20 EGP/hr', ar: '20 ج.م/ساعة' },
+        capacity: { en: '1 person', ar: 'فرد واحد' },
+        features: {
+          en: ['Near Café', 'Power Outlet', 'Fast Wi-Fi'],
+          ar: ['قريب من الكافيه', 'فيشة كهرباء', 'Wi-Fi سريع']
+        },
         icon: 'armchair'
       },
       {
         id: 'room-group',
         type: 'room',
-        name: 'مذاكرة جماعية',
-        priceLabel: '100 - 170 ج.م/ساعة',
-        capacity: 'من 2 إلى 8 طلاب',
-        features: ['سبورة بيضاء', 'تكييف', 'شاشة عرض'],
+        name: { en: 'Group Study', ar: 'مذاكرة جماعية' },
+        priceLabel: { en: '100 - 170 EGP/hr', ar: '100 - 170 ج.م/ساعة' },
+        capacity: { en: '2 to 8 students', ar: 'من 2 إلى 8 طلاب' },
+        features: {
+          en: ['Whiteboard', 'A/C', 'Display Screen'],
+          ar: ['سبورة بيضاء', 'تكييف', 'شاشة عرض']
+        },
         icon: 'users'
       },
       {
         id: 'room-private',
         type: 'room',
-        name: 'Private Room',
-        priceLabel: '150 ج.م/ساعة',
-        capacity: 'مذاكرة أو سيشن',
-        features: ['سبورة بيضاء', 'تكييف', 'شاشة عرض'],
+        name: { en: 'Private Room', ar: 'Private Room' },
+        priceLabel: { en: '150 EGP/hr', ar: '150 ج.م/ساعة' },
+        capacity: { en: 'Study or Session', ar: 'مذاكرة أو سيشن' },
+        features: {
+          en: ['Whiteboard', 'A/C', 'Display Screen'],
+          ar: ['سبورة بيضاء', 'تكييف', 'شاشة عرض']
+        },
         icon: 'presentation'
       }
     ];
 
     const STORAGE_KEY = 'codo_workspace_bookings_v1';
+    const LANG_KEY = 'codo_workspace_lang';
+    let currentLang = localStorage.getItem(LANG_KEY) || 'en';
     let bookings = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let selectedSpaceId = SPACES[0].id;
     let currentFilter = 'all';
 
     const $ = (id) => document.getElementById(id);
+    const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
 
     function safeIcons() {
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'ar' ? 'ar' : 'en';
+      localStorage.setItem(LANG_KEY, currentLang);
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t('docTitle');
+
+      const toggleLabel = $('lang-toggle-label');
+      if (toggleLabel) toggleLabel.textContent = t('toggleLabel');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (I18N[currentLang][key] !== undefined) {
+          el.innerHTML = I18N[currentLang][key];
+        }
+      });
+
+      const nameInput = $('student-name');
+      if (nameInput) nameInput.placeholder = t('namePlaceholder');
+
+      // Update group count options
+      const groupSelect = $('group-count');
+      if (groupSelect) {
+        const val = groupSelect.value || '2';
+        groupSelect.innerHTML = [2, 3, 4, 5, 6, 7, 8].map((n) => {
+          const p = n >= 7 ? 170 : 100;
+          const label = currentLang === 'ar' ? `${n} أفراد (${p} ج/س)` : `${n} people (${p} EGP/hr)`;
+          return `<option value="${n}">${label}</option>`;
+        }).join('');
+        groupSelect.value = val;
+      }
+
+      // Update private purpose options
+      const purposeSelect = $('private-purpose');
+      if (purposeSelect) {
+        const val = purposeSelect.value || 'Study';
+        purposeSelect.innerHTML = `
+          <option value="Study">${t('purposeStudy')}</option>
+          <option value="Session">${t('purposeSession')}</option>
+        `;
+        purposeSelect.value = val;
+      }
+
+      renderStartTimeOptions();
+      renderSpaces();
+      updateEndTimeOptions();
+      updateSummary();
+      if (!$('view-my-bookings').classList.contains('hidden')) renderMyBookings();
+      if (!$('view-admin').classList.contains('hidden')) renderAdmin();
+      safeIcons();
+    }
+
+    function renderStartTimeOptions() {
+      const startSelect = $('booking-start');
+      const prev = startSelect.value || '10';
+      startSelect.innerHTML = '';
+      for (let h = 10; h <= 17; h++) {
+        const opt = document.createElement('option');
+        opt.value = String(h);
+        opt.textContent = formatHour(h);
+        startSelect.appendChild(opt);
+      }
+      startSelect.value = prev;
     }
 
     function saveBookings() {
@@ -483,9 +716,14 @@
     }
 
     function formatHour(h) {
-      if (h === 12) return '12:00 م';
-      if (h > 12) return `${h - 12}:00 م`;
-      return `${h}:00 ص`;
+      if (currentLang === 'ar') {
+        if (h === 12) return '12:00 م';
+        if (h > 12) return `${h - 12}:00 م`;
+        return `${h}:00 ص`;
+      }
+      if (h === 12) return '12:00 PM';
+      if (h > 12) return `${h - 12}:00 PM`;
+      return `${h}:00 AM`;
     }
 
     function updateEndTimeOptions() {
@@ -515,27 +753,27 @@
 
       grid.innerHTML = filtered.map((s) => {
         const isSelected = s.id === selectedSpaceId;
-        const typeLabel = s.type === 'desk' ? 'كرسي فردي' : 'غرفة / جماعي';
+        const typeLabel = s.type === 'desk' ? t('typeDesk') : t('typeRoom');
         const typeColor = s.type === 'desk' ? 'bg-wsCaramel/10 text-wsCaramel' : 'bg-wsBrown/10 text-wsBrown';
         return `
-          <button type="button" data-space-id="${s.id}" class="space-card text-right glass-card rounded-2xl p-5 border-2 border-transparent hover:border-wsCaramel/50 transition-all ${isSelected ? 'selected' : ''}">
+          <button type="button" data-space-id="${s.id}" class="space-card text-start glass-card rounded-2xl p-5 border-2 border-transparent hover:border-wsCaramel/50 transition-all ${isSelected ? 'selected' : ''}">
             <div class="flex items-start justify-between gap-2 mb-3">
               <div class="w-11 h-11 rounded-xl ${isSelected ? 'bg-wsCaramel text-white' : 'bg-wsBg text-wsBrown'} flex items-center justify-center transition">
                 <i data-lucide="${s.icon}" class="w-5 h-5"></i>
               </div>
               <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${typeColor}">${typeLabel}</span>
             </div>
-            <h4 class="font-black text-wsBrown text-base mb-1">${s.name}</h4>
+            <h4 class="font-black text-wsBrown text-base mb-1">${s.name[currentLang]}</h4>
             <p class="text-xs font-bold text-wsBrown/60 mb-3 flex items-center gap-1">
               <i data-lucide="users" class="w-3.5 h-3.5"></i>
-              ${s.capacity}
+              ${s.capacity[currentLang]}
             </p>
             <div class="flex flex-wrap gap-1.5 mb-4">
-              ${s.features.map((f) => `<span class="text-[10px] font-bold bg-wsBg px-2 py-0.5 rounded-lg text-wsBrown/75">${f}</span>`).join('')}
+              ${s.features[currentLang].map((f) => `<span class="text-[10px] font-bold bg-wsBg px-2 py-0.5 rounded-lg text-wsBrown/75">${f}</span>`).join('')}
             </div>
             <div class="pt-3 border-t border-wsBrown/10 flex items-center justify-between">
-              <span class="text-base font-black text-wsGreen">${s.priceLabel}</span>
-              <span class="text-xs font-extrabold ${isSelected ? 'text-wsCaramel' : 'text-wsBrown/40'}">${isSelected ? '✓ مختار' : 'اضغط للاختيار'}</span>
+              <span class="text-base font-black text-wsGreen">${s.priceLabel[currentLang]}</span>
+              <span class="text-xs font-extrabold ${isSelected ? 'text-wsCaramel' : 'text-wsBrown/40'}">${isSelected ? t('selectedBadge') : t('selectBadge')}</span>
             </div>
           </button>
         `;
@@ -564,7 +802,19 @@
       const endH = Number($('booking-end').value || 11);
       const hours = Math.max(1, endH - startH);
 
-      $('selected-space-name').textContent = space.name;
+      $('selected-space-name').textContent = space.name[currentLang];
+      $('selected-space-price').textContent = `${pricePerHour} ${t('perHr')}`;
+      $('duration-label').textContent = `${hours} ${hours === 1 ? t('hrShort') : t('hrsShort')}`;
+      $('total-price').textContent = `${pricePerHour * hours} ${t('currency')}`;
+    }
+
+    function openTicketModal(booking) {
+      $('ticket-code').textContent = `BOOKING ID: ${booking.code}`;
+      $('ticket-name').textContent = booking.studentName;
+      $('ticket-space').textContent = booking.spaceName;
+      $('ticket-datetime').textContent = `${booking.date} • ${formatHour(booking.startHour)} - ${formatHour(booking.endHour)} (${booking.hours} ${t('hrShort')})`;
+      $('ticket-total').textContent = `${booking.total} ${t('currency')}`;
+
       $('selected-space-price').textContent = `${pricePerHour} ج/س`;
       $('duration-label').textContent = hours === 1 ? '1 ساعة' : `${hours} ساعات`;
       $('total-price').textContent = `${pricePerHour * hours} ج.م`;
@@ -714,8 +964,8 @@
           b.classList.toggle('text-wsBg', b === btn);
           b.classList.toggle('text-wsBrown/70', b !== btn);
         });
-        renderSpaces();
-      });
+    $('lang-toggle-btn').addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'ar' : 'en');
     });
 
     $('booking-start').addEventListener('change', updateEndTimeOptions);
@@ -732,29 +982,31 @@
     $('booking-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const space = SPACES.find((s) => s.id === selectedSpaceId);
-      if (!space) return showToast('اختار المكان أولاً', 'error');
+      if (!space) return showToast(t('toastSelectSpace'), 'error');
 
       const phone = $('student-phone').value.trim();
       if (!/^01[0-9]{9}$/.test(phone)) {
-        return showToast('رقم الموبايل يجب أن يكون 11 رقم ويبدأ بـ 01', 'error');
+        return showToast(t('toastBadPhone'), 'error');
       }
 
       const startHour = Number($('booking-start').value);
       const endHour = Number($('booking-end').value);
 
       if (startHour < 10 || startHour > 17) {
-        return showToast('وقت البداية يجب أن يكون بين 10 ص و 5 م', 'error');
+        return showToast(t('toastBadStart'), 'error');
       }
       if (endHour < 11 || endHour > 18 || endHour <= startHour) {
-        return showToast('وقت النهاية يجب أن يكون بين 11 ص و 6 م وبعد وقت البداية', 'error');
+        return showToast(t('toastBadEnd'), 'error');
       }
 
       const hours = endHour - startHour;
       const pricePerHour = getPricePerHour();
 
-      let purpose = 'مذاكرة فردية';
+      let purpose = currentLang === 'ar' ? 'مذاكرة فردية' : 'Solo Study';
       if (selectedSpaceId === 'room-group') {
-        purpose = `مذاكرة جماعية (${$('group-count').value} أفراد)`;
+        purpose = currentLang === 'ar'
+          ? `مذاكرة جماعية (${$('group-count').value} أفراد)`
+          : `Group Study (${$('group-count').value} people)`;
       } else if (selectedSpaceId === 'room-private') {
         purpose = $('private-purpose').value;
       }
@@ -763,7 +1015,7 @@
       const booking = {
         code,
         spaceId: space.id,
-        spaceName: space.name,
+        spaceName: space.name[currentLang],
         studentName: $('student-name').value.trim(),
         studentPhone: phone,
         purpose,
@@ -772,7 +1024,7 @@
         endHour,
         hours,
         total: pricePerHour * hours,
-        status: 'في انتظار التأكيد (واتساب)',
+        status: t('statusPending'),
         createdAt: new Date().toISOString()
       };
 
@@ -783,7 +1035,7 @@
       updateEndTimeOptions();
       updateSummary();
       openTicketModal(booking);
-      showToast('تم إرسال طلب الحجز! انتظر التأكيد على الواتساب');
+      showToast(t('toastSubmitted'));
     });
 
     // Init
@@ -798,10 +1050,8 @@
     }
 
     $('booking-date').valueAsDate = new Date();
+    applyLanguage(currentLang);
     switchTab(isAdminMode ? 'admin' : 'book');
-    renderSpaces();
-    updateEndTimeOptions();
-    updateSummary();
     updateBadge();
     safeIcons();
   </script>
